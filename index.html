@@ -16,10 +16,19 @@
       color: white;
     }
 
+    .lang-switcher {
+      position: fixed;
+      top: 2%;      
+      right: 2%;    
+      display: flex;
+      flex-direction: column; 
+      gap: 10px; 
+      z-index: 1000;
+    }
+
     .lang-btn {
-      padding: 1% 2%;
-      margin: 1%;
-      font-size: 1.5vw;
+      padding: 10px 15px;
+      font-size: 1vw;
       cursor: pointer;
       border: none;
       border-radius: 5px;
@@ -32,7 +41,7 @@
     }
 
     .content {
-      margin-top: 5%;
+      text-align: center;
       font-size: 2vw;
     }
 
@@ -139,74 +148,107 @@
   </style>
 </head>
  <body>
-    <h1>Венерические заболевания</h1>
+  <section>
+  <div class="lang-switcher">
+    <button class="lang-btn" onclick="setLanguage('ru')">Русский</button>
+    <button class="lang-btn" onclick="setLanguage('en')">English</button>
+  </div>
+  <script>
+  function setLanguage(lang) {
+    document.querySelectorAll("[data-ru]").forEach(el => {
+      let text = el.getAttribute(`data-${lang}`);
+      if (text && text.trim() !== "") {
+        el.textContent = text;
+      }
+    });
+  }
+  </script>
+    <h1 data-ru="Венерические заболевания" data-en="Sexually transmitted diseases">Венерические заболевания</h1>
         <section>
           <div class="back-button">
-            <a href="https://chickenbrik.github.io/menu/">Назад</a>
+            <a data-ru="Назад" data-en="Back" href="https://chickenbrik.github.io/menu/">Назад</a>
           </div>
         </section>
         <section>
-        <h3>Кандидоз (молочница)</h3>
+        <h3 data-ru="Кандидоз (молочница)" data-en="Candidiasis (thrush)">Кандидоз (молочница)</h3>
         <img src="https://familydoctor.ru/upload/medialibrary/59c/molochnica.jpg">
-        <p>Это когда внутри (во влагалище) появляется грибок, и он вызывает:</p>
+        <p data-ru="Это когда внутри (во влагалище) появляется грибок, и он вызывает:" 
+        data-en="This is when a fungus appears inside (in the vagina) and it causes:">
+        Это когда внутри (во влагалище) появляется грибок, и он вызывает:</p>
         <ul>
-         <li>Зуд</li>
-         <li>Белые густые выделения</li>
-         <li>Жжение</li>
+         <li data-ru="Зуд" data-en="Itching">Зуд</li>
+         <li data-ru="Белые густые выделения" data-en="White thick discharge">Белые густые выделения</li>
+         <li data-ru="Жжение" data-en="Burning">Жжение</li>
         </ul>
-        <p>Может появиться от:</p>
+        <p data-ru="Может появиться от:" data-en="May appear from:">Может появиться от:</p>
         <ul>
-         <li>Сладкого</li>
-         <li>Переохлаждения</li>
-         <li>Антибиотиков</li>
-         <li>Узких/синтетических трусов</li>
+         <li data-ru="Сладкого" data-en="Sweet">Сладкого</li>
+         <li data-ru="Переохлаждения" data-en="Hypothermia">Переохлаждения</li>
+         <li data-ru="Антибиотиков" data-en="Antibiotics">Антибиотиков</li>
+         <li data-ru="Узких/синтетических трусов" data-en="Tight/synthetic panties">Узких/синтетических трусов</li>
         </ul>
-        <p>Лечится легко — свечами, мазями или таблетками.</p>
-        <p> Подробнее можно узнать <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BD%D0%B4%D0%B8%D0%B4%D0%BE%D0%B7"> здесь</a></p>
+        <p data-ru="Лечится легко — свечами, мазями или таблетками." 
+        data-en="It is easily treated with suppositories, ointments or tablets.">
+        Лечится легко — свечами, мазями или таблетками.</p>
+        <p> <span data-ru="Подробнее можно узнать" data-en="You can find out more"></span> <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BD%D0%B4%D0%B8%D0%B4%D0%BE%D0%B7" data-ru="здесь" data-en="here"> здесь</a></p>
         </section>
         <section>
-          <h3>Гонорея</h3>
+          <h3 data-ru="Гонорея" data-en="Gonorrhea">Гонорея</h3>
           <img src="https://www.medcentrservis.ru/upload/cssinliner_webp/medialibrary/46a/gonoreya.webp">
-          <p>Это болезнь, которая передаётся через половой акт.</p>
-          <p>Симптомы:</p>
+          <p data-ru="Это болезнь, которая передаётся через половой акт." 
+          data-en="It is a disease that is transmitted through sexual intercourse.">
+          Это болезнь, которая передаётся через половой акт.</p>
+          <p data-ru="Симптомы:" data-en="Symptoms:">Симптомы:</p>
           <ul>
-            <li>Выделения (обычно жёлтые или зеленоватые)</li>
-            <li>Боль при мочеиспускании</li>
-            <li>Иногда вообще никаких признаков</li>
+            <li data-ru="Выделения (обычно жёлтые или зеленоватые)" data-en="Discharge (usually yellow or greenish)">Выделения (обычно жёлтые или зеленоватые)</li>
+            <li data-ru="Боль при мочеиспускании" data-en="Pain when urinating">Боль при мочеиспускании</li>
+            <li data-ru="Иногда вообще никаких признаков" data-en="Sometimes no signs at all">Иногда вообще никаких признаков</li>
           </ul>
-          <p>Если не лечить — может повредить матку и сделать так, что нельзя будет родить</p>
-          <p> Подробнее можно узнать <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BD%D0%BE%D1%80%D0%B5%D1%8F"> здесь</a></p>
+          <p data-ru="Если не лечить — может повредить матку и сделать так, что нельзя будет родить" 
+          data-en="If left untreated, it can damage the uterus and make it impossible to give birth.">
+          Если не лечить — может повредить матку и сделать так, что нельзя будет родить</p>
+          <p> <span data-ru="Подробнее можно узнать" data-en="You can find out more"> </span> <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BD%D0%BE%D1%80%D0%B5%D1%8F" data-ru="здесь" data-en="here"> здесь</a></p>
         </section>
         <section>
-          <h3>Генитальный герпес</h3>
+          <h3 data-ru="Генитальный герпес" data-en="Genital herpes">Генитальный герпес</h3>
           <img src="https://alfaclinic-nsk.ru/upload/medialibrary/306/306626709bf830179359c15735e3aae0.jpg">
-          <p>Это вирус, который вызывает маленькие болезненные пузырьки и ранки на половых органах.Передаётся при сексе (даже оральном).Полностью не лечится — но можно убрать симптомы таблетками.</p>
-           <p> Подробнее можно узнать <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81"> здесь</a></p>
+          <p data-ru=" Это вирус, который вызывает маленькие болезненные пузырьки и ранки на половых органах.Передаётся при сексе (даже оральном).Полностью не лечится — но можно убрать симптомы таблетками." 
+          data-en="It is a virus that causes small, painful blisters and sores on the genitals. It is transmitted through sex (even oral sex). It is not completely curable - but the symptoms can be relieved with pills.">
+            Это вирус, который вызывает маленькие болезненные пузырьки и ранки на половых органах.Передаётся при сексе (даже оральном).Полностью не лечится — но можно убрать симптомы таблетками.</p>
+           <p> <span data-ru="Подробнее можно узнать" data-en="You can find out more"> </span> <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81" data-ru="здесь" data-en="here"> здесь</a></p>>
         </section>
         <section>
-          <h3>Сифилис</h3>
+          <h3 data-ru="Сифилис" data-en="Syphilis">Сифилис</h3>
           <img src="https://probolezny.ru/media/bolezny/sifilis/sifilis_s.jpg">
-          <p>Очень серьёзная инфекция. Сначала — маленькая ранка. Потом может появиться сыпь. Если не лечить — может испортить сердце, мозг и другие органы.Лечится антибиотиками, но чем раньше — тем лучше.</p>
-          <p> Подробнее можно узнать <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D1%84%D0%B8%D0%BB%D0%B8%D1%81"> здесь</a></p>
+          <p data-ru="Очень серьёзная инфекция. Сначала — маленькая ранка. Потом может появиться сыпь. Если не лечить — может испортить сердце, мозг и другие органы.Лечится антибиотиками, но чем раньше — тем лучше." 
+          data-en="A very serious infection. At first, a small wound. Then a rash may appear. If left untreated, it can damage the heart, brain, and other organs. It is treated with antibiotics, but the sooner the better.">
+          Очень серьёзная инфекция. Сначала — маленькая ранка. Потом может появиться сыпь. Если не лечить — может испортить сердце, мозг и другие органы.Лечится антибиотиками, но чем раньше — тем лучше.</p>
+          <p> <span data-ru="Подробнее можно узнать" data-en="You can find out more"> </span> <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D1%84%D0%B8%D0%BB%D0%B8%D1%81" data-ru="здесь" data-en="here"> здесь</a></p>
         </section>
         <section>
-          <h3>ВИЧ</h3>
+          <h3 data-ru="ВИЧ" data-en="HIV">ВИЧ</h3>
           <img src="https://immunitet.ru/upload/resize_cache/webp/medialibrary/329/wtige52bkfii538v80k6os4egz8y0h5d.webp">
-          <p>Это вирус, который ослабляет иммунитет (то есть защиту организма). <em>Передаётся через</em>:</p>
+          <p data-ru="Это вирус, который ослабляет иммунитет (то есть защиту организма). <em>Передаётся через</em>" 
+          data-en="This is a virus that weakens the immune system (that is, the body's defenses). Transmitted via:">
+          Это вирус, который ослабляет иммунитет (то есть защиту организма). Передаётся через:</p>
           <ul>
-            <li>Кровь</li>
-            <li>Секс</li>
-            <li>От матери к ребёнку</li>
+            <li data-ru="Кровь" data-en="Blood">Кровь</li>
+            <li data-ru="Секс" data-en="Sex">Секс</li>
+            <li data-ru="От матери к ребёнку" data-en="From mother to child">От матери к ребёнку</li>
           </ul>
-          <p>Полностью не лечится, но есть лекарства, с которыми люди живут десятки лет.</p>
-          <p> Подробнее можно узнать <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D1%80%D1%83%D1%81_%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D0%B4%D0%B5%D1%84%D0%B8%D1%86%D0%B8%D1%82%D0%B0_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0"> здесь</a></p>
+          <p data-ru="Полностью не лечится, но есть лекарства, с которыми люди живут десятки лет." 
+          data-en="It is not completely curable, but there are medications that people can live with for decades.">
+            Полностью не лечится, но есть лекарства, с которыми люди живут десятки лет.</p>
+          <p> <span data-ru="Подробнее можно узнать" data-en="You can find out more"> </span> <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D1%80%D1%83%D1%81_%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D0%B4%D0%B5%D1%84%D0%B8%D1%86%D0%B8%D1%82%D0%B0_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0" data-ru="здесь" data-en="here"> здесь</a></p>
         </section>
         <section>
-          <h3>Хламидиоз</h3>
+          <h3 data-ru="Хламидиоз" data-en="Chlamydia">Хламидиоз</h3>
           <img src="https://complimed.com.ua/wp-content/uploads/2024/03/%D0%A1%D0%B8%D0%BC%D0%BF%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0-%D1%83-%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD-1024x949.png">
           <img src="https://complimed.com.ua/wp-content/uploads/2024/03/%D0%A1%D0%B8%D0%BC%D0%BF%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0-%D1%83-%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD-1024x949.png">
-          <p>Инфекция, часто вообще без признаков. Но она может повредить трубы и матку, и потом нельзя будет забеременеть.Лечится антибиотиками, но надо сдавать анализы, чтобы обнаружить.</p>
-          <p> Подробнее можно узнать <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%A5%D0%BB%D0%B0%D0%BC%D0%B8%D0%B4%D0%B8%D0%BE%D0%B7"> здесь</a></p>
+          <p data-ru="Инфекция, часто вообще без признаков. Но она может повредить трубы и матку, и потом нельзя будет забеременеть.Лечится антибиотиками, но надо сдавать анализы, чтобы обнаружить." 
+          data-en="An infection, often with no symptoms at all. But it can damage the tubes and uterus, and then it will be impossible to get pregnant. It is treated with antibiotics, but you need to take tests to detect it.">
+            Инфекция, часто вообще без признаков. Но она может повредить трубы и матку, и потом нельзя будет забеременеть.Лечится антибиотиками, но надо сдавать анализы, чтобы обнаружить.</p>
+          <p> <span data-ru="Подробнее можно узнать" data-en="You can find out more"> </span> <a target="_blank"  href="https://ru.wikipedia.org/wiki/%D0%A5%D0%BB%D0%B0%D0%BC%D0%B8%D0%B4%D0%B8%D0%BE%D0%B7" data-ru="здесь" data-en="here"> здесь</a></p>
         </section>
  </body>
 </html>
